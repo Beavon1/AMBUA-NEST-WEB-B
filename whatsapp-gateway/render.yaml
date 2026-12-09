@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ambua-whatsapp-gateway
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: API_SECRET
+        generateValue: true
+      - key: SESSION_DIR
+        value: /var/data/auth_session
+      - key: WEBHOOK_URL
+        value: https://ambua-nest-realty.onrender.com/api/notifications
+    disk:
+      name: whatsapp-session
+      mountPath: /var/data/auth_session
+      sizeGB: 1
